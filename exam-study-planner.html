@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Exam Study Planner</title>
+<meta name="claude:search" content="A study timetable maker. Enter your name, subjects, exam dates, daily study hours and busy days to get a colorful day-by-day revision table. Also known as an exam revision planner.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0ff;--card:#fff;--ink:#22204a;--line:#d5d8f5;--main:#4b3fd1;--on:#fff;--hi:#ffe66b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16152e;--card:#211f42;--ink:#eeeefe;--line:#3b3870;--main:#a59cff;--on:#16152e;--hi:#6b5a00}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16152e;--card:#211f42;--ink:#eeeefe;--line:#3b3870;--main:#a59cff;--on:#16152e;--hi:#6b5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px}
+h1,h2{font-family:Fredoka,sans-serif;line-height:1.2}
+h1{font-size:2rem;margin:0}
+section{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+label{display:block;font-weight:700;margin:8px 0 2px}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px;width:100%;min-width:0}
+button{cursor:pointer;font-weight:700}
+#go{background:var(--main);color:var(--on);border:0;padding:12px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.sub span{display:flex;align-items:center;gap:6px}
+.sub input[type=checkbox],td input{width:20px;height:20px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--hi)}
+body{background:linear-gradient(160deg,#ffd6e8,#dcd6ff 50%,#c9f1ff) fixed}
+header{text-align:center;color:#fff;background:linear-gradient(120deg,#6a3df0,#d6338a,#d9541e);border-radius:24px;padding:24px 12px;box-shadow:0 8px 0 #22204a33}
+header div{font-size:2rem}
+header p{margin:6px 0 0;font-weight:700}
+section{border-radius:22px;border-top:8px solid #d6338a;box-shadow:0 8px 24px #4b3fd133}
+input,button{border-radius:14px}
+input:focus{border-color:#d6338a}
+#add{border-style:dashed;color:var(--main)}
+#go{background:linear-gradient(90deg,#6a3df0,#d6338a);color:#fff;border-radius:30px;font-size:1.15rem;box-shadow:0 5px 0 #3d2490}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 #3d2490}
+tbody tr:nth-child(even){background:#8f7cff1a}
+#end{text-align:center;font:600 1.2rem Fredoka,sans-serif;color:var(--main)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#16152e}}
+:root[data-theme=dark] body{background:#16152e}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;color:#22204a;font-weight:700}
+body{background:radial-gradient(#8a5a2b55 2px,transparent 3px) 0 0/18px 18px,#c8935a!important}
+header{background:#1f4d3a;border:10px solid #8b5a2b;border-radius:10px;font-family:Fredoka,sans-serif;transform:rotate(-1deg)}
+section{position:relative;border-radius:6px;border-top:0;padding-top:26px}
+section::before{content:'';position:absolute;top:-10px;left:35%;width:30%;height:24px;background:#ffe66bcc;transform:rotate(-2deg)}
+table{border:3px solid var(--main)}
+th,td{border:1px solid var(--line)}
+tr:has(input:checked) td{text-decoration:line-through;opacity:.6}
+.note{background:#fff3a3;color:#22204a;padding:10px 12px;box-shadow:4px 6px 10px #0004;transform:rotate(-1.5deg)}
+.note:nth-child(3n+2){background:#ffc9e0;transform:rotate(1.5deg)}
+.note:nth-child(3n){background:#c4ecff;transform:rotate(.5deg)}
+.note h3{font-family:Fredoka,sans-serif;margin:0 0 6px}
+.task{display:flex;gap:8px;align-items:start;font-weight:400}
+.task input{width:22px;height:22px;flex:none}
+.task small{display:block}
+.task .tag{border:1px solid #22204a55}
+.task input:checked+span{text-decoration:line-through;opacity:.6}
+#track{position:relative;display:flex;justify-content:flex-end;font-size:1.8rem;border-bottom:4px dashed var(--main);margin-bottom:24px;min-height:48px}
+#rocket{position:absolute;left:0;transition:left .4s}
+</style>
+</head>
+<body>
+<main>
+<header><div aria-hidden="true">📚✏️⏰🎓</div><h1>My Exam Study Planner</h1><p>Mission: beat the exams! 🚀</p></header>
+<section>
+<label for="name">Your name</label><input id="name">
+<label for="hours">Study hours per day</label><input id="hours" type="number" min="1" max="10" value="3">
+<label for="start">Start studying at</label><input id="start" type="time" value="17:00">
+<label for="busy">Event day to keep free (optional)</label><input id="busy" type="date">
+<h2>Subjects and exam dates</h2>
+<div id="subs"></div>
+<p><button id="add">Add another subject</button></p>
+<button id="go">Make my study plan</button>
+<p id="msg" role="alert"></p>
+</section>
+<section id="out" hidden><h2 id="hello"></h2><p id="score" aria-live="polite"></p><div id="track"><span id="rocket">🚀</span><span>🏆</span></div><div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Subject</th><th>Activity</th><th>Done</th></tr></thead><tbody id="rows"></tbody></table></div><p id="end"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#ffc9d9','#bde8ff','#c8f2c2','#ffdcae','#e2d1ff','#fff0a6'];
+function addSub(){
+  const d=document.createElement('div');d.className='sub';
+  d.innerHTML='<input class="s" placeholder="Subject" aria-label="Subject"><input class="d" type="date" aria-label="Exam date"><span><input class="w" type="checkbox">Weak subject</span>';
+  $('subs').appendChild(d);
+}
+addSub();addSub();addSub();
+$('add').onclick=addSub;
+const day=v=>new Date(v+'T00:00');
+$('go').textContent='✨ Make my study plan';
+$('go').onclick=()=>{
+  const today=new Date();today.setHours(0,0,0,0);
+  const subs=[...document.querySelectorAll('.sub')].map((e,i)=>({n:e.querySelector('.s').value.trim(),d:day(e.querySelector('.d').value),w:e.querySelector('.w').checked,c:colors[i%6],done:0})).filter(s=>s.n&&s.d>today);
+  const hrs=Math.min(10,Math.max(1,Math.round($('hours').value)||0));
+  $('msg').textContent=subs.length?'':'Add at least one subject with an exam date after today.';
+  $('out').hidden=!subs.length;
+  if(!subs.length)return;
+  const last=Math.max(...subs.map(s=>s.d)),busy=$('busy').value?+day($('busy').value):0;
+  const acts=['Learn key ideas','Practice questions','Quick revision','Past paper'];
+  $('rows').textContent='';
+  for(let t=new Date(today),n=0;t<last&&n<90;t.setDate(t.getDate()+1),n++){
+    const date=t.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+    if(+t===busy){row(date,'',"Event day",'Enjoy, no study','#e4e4ee',false);continue}
+    const open=subs.filter(s=>s.d>t);
+    for(let h=1;h<=hrs;h++){
+      const score=s=>(s.done+1)/((s.w?2:1)*(1+7/Math.ceil((s.d-t)/864e5)));
+      const s=open.reduce((a,b)=>score(b)<score(a)?b:a);
+      row(date,h,s.n,acts[s.done++%4]+' (50 min + 10 min break)',s.c,true);
+    }
+  }
+  const name=$('name').value.trim()||'friend';
+  $('hello').textContent=name+'’s study plan';
+  $('end').textContent='You’ve got this, '+name+'! One hour at a time. 🌟';
+  $('out').scrollIntoView();
+};
+function el(tag,cls,text,parent){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.appendChild(e);return e}
+function row(date,h,sub,act,c,box){
+  const tr=$('rows').insertRow();
+  const [H,M]=($('start').value||'17:00').split(':').map(Number);
+  const clock=(add)=>{const m=(H*60+M+add)%1440;return new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+  el('td','',date,tr);
+  el('td','',h?clock((h-1)*60)+' to '+clock((h-1)*60+50):'All day',tr);
+  el('b','tag',sub,el('td','','',tr)).style.background=c;
+  el('td','',act,tr);
+  const last=el('td','','',tr);
+  if(box){const b=el('input','','',last);b.type='checkbox';b.setAttribute('aria-label','Done')}
+  progress();
+}
+function progress(){
+  const all=$('rows').querySelectorAll('input'),done=$('rows').querySelectorAll('input:checked').length;
+  $('score').textContent='Mission progress: '+done+' of '+all.length+' tasks';
+  $('rocket').style.left=(all.length?done/all.length*85:0)+'%';
+}
+$('rows').onchange=progress;
+</script>
+</body>
+</html>
